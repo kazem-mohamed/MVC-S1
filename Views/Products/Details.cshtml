@@ -1,0 +1,6 @@
+@model Product
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="py-4"><p class="text-primary fw-semibold mb-1">Action Result: View(model)</p><h1 class="display-6 fw-bold">@Model.Name</h1><div class="card shadow-sm border-0 mt-4"><div class="card-body"><dl class="row mb-0"><dt class="col-sm-3">Id</dt><dd class="col-sm-9">@Model.Id</dd><dt class="col-sm-3">Category</dt><dd class="col-sm-9">@Model.Category</dd><dt class="col-sm-3">Price</dt><dd class="col-sm-9">@Model.Price.ToString("N2") EGP</dd></dl></div></div><a class="btn btn-outline-secondary mt-4" asp-action="Index">Back to products</a></div>

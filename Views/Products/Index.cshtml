@@ -1,0 +1,30 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+@if (TempData["SuccessMessage"] is not null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="d-flex justify-content-between align-items-center py-4">
+    <div><p class="text-primary fw-semibold mb-1">Session 1 · ASP.NET Core MVC</p><h1 class="display-6 fw-bold">Products</h1><p class="text-muted mb-0">Model → Controller → View, with routing and model binding.</p></div>
+    <a class="btn btn-primary" asp-action="Create">Create product</a>
+</div>
+
+<div class="card shadow-sm border-0"><div class="card-body">
+    <form asp-action="Search" method="get" class="row g-2 mb-4">
+        <div class="col"><input name="q" class="form-control" placeholder="Search by name" /></div>
+        <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Search</button></div>
+        <div class="col-auto"><a class="btn btn-outline-secondary" asp-action="Index" asp-route-sort="price">Sort by price</a></div>
+    </form>
+    <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Name</th><th>Category</th><th>Price</th><th></th></tr></thead><tbody>
+    @foreach (Product product in Model)
+    {
+        <tr><td><a asp-action="Details" asp-route-id="@product.Id">@product.Name</a></td><td>@product.Category</td><td>@product.Price.ToString("N2") EGP</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@product.Id">Details</a></td></tr>
+    }
+    </tbody></table></div>
+</div></div>
+
+<div class="mt-4 small text-muted">Try <code>/Products/Details/2</code>, <code>/shop/2</code>, <code>/Products/Json/2</code>, or <code>/Products/Status/404</code>.</div>

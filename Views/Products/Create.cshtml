@@ -1,0 +1,8 @@
+@model Product
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="py-4"><h1 class="display-6 fw-bold">Create product</h1><p class="text-muted">Form values are model-bound into the action parameter and validated on the server.</p><form asp-action="Create" method="post" class="card shadow-sm border-0 p-4"><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div><div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div><div class="mb-3"><label asp-for="Category" class="form-label"></label><input asp-for="Category" class="form-control" /><span asp-validation-for="Category" class="text-danger"></span></div><div class="mb-3"><label asp-for="Price" class="form-label"></label><input asp-for="Price" class="form-control" /><span asp-validation-for="Price" class="text-danger"></span></div><button class="btn btn-primary" type="submit">Save product</button> <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a></form></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
